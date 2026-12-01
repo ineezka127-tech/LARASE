@@ -8,6 +8,7 @@ import { Loading, ErrorBox, Modal, SpeakBtn, reward, toast, shuffle } from '../c
 import { RichText } from '../components/math.js';
 import { AvatarImg } from '../components/avatar-ui.js';
 import { liveReport } from '../lib/live.js';
+import { Sprite, useArt } from '../lib/art.js';
 import { sfx, music, stopMusic, soundPrefs, setSound, onSoundChange } from '../lib/sound.js';
 
 const DIE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
@@ -74,6 +75,7 @@ function Token({ x, y, uri, r, me, name, color }) {
 
 function GameMap({ world, tile, defeated, choices, onChoose, onInfo, avatarUri, myName, friends }) {
   const w = worldInfo(world);
+  const bossArt = useArt()(w.boss[2]);
   const lines = [];
   MAP.forEach((t) => t.next.forEach((n) => lines.push([t, TILE[n]])));
   const decor = useMemo(() => makeDecor(world, lines), [world]);
@@ -123,7 +125,8 @@ function GameMap({ world, tile, defeated, choices, onChoose, onInfo, avatarUri, 
         <circle cx=${t.x} cy=${t.y + 4} r=${r} fill="#000" opacity="0.18" />
         <circle cx=${t.x} cy=${t.y} r=${r} fill=${done ? '#e9ecef' : TILE_FILL[t.type]} stroke=${isChoice ? '#5b6cff' : '#3a2f3b'} stroke-width=${isChoice ? 6 : 3} />
         <circle cx=${t.x - r * 0.3} cy=${t.y - r * 0.35} r=${r * 0.28} fill="#fff" opacity="0.45" />
-        <text x=${t.x} y=${t.y + (t.type === 'boss' ? 10 : 7)} text-anchor="middle" font-size=${t.type === 'boss' ? 30 : 21}>${done ? '✔️' : t.type === 'boss' ? w.boss[0] : t.type === 'start' ? '🚩' : icon}</text>
+        <text x=${t.x} y=${t.y + (t.type === 'boss' ? 10 : 7)} text-anchor="middle" font-size=${t.type === 'boss' ? 30 : 21}>${done ? '✔️' : t.type === 'boss' ? (bossArt ? '' : w.boss[0]) : t.type === 'start' ? '🚩' : icon}</text>
+        ${t.type === 'boss' && !done && bossArt && html`<image href=${bossArt} x=${t.x - 24} y=${t.y - 26} width="48" height="48" style="image-rendering:pixelated" />`}
         ${t.type === 'gate' && html`<g><rect x=${t.x - 30} y=${t.y - 50} width="60" height="20" rx="10" fill="#fff" stroke="#3a2f3b" stroke-width="2" />
           <text x=${t.x} y=${t.y - 35} text-anchor="middle" font-size="13" font-weight="800" fill="#3a2f3b">🎲🎲 ${t.need}+</text></g>`}
         ${t.type === 'boss' && html`<text x=${t.x} y=${t.y + 52} text-anchor="middle" font-size="14" font-weight="800" fill="#3a2f3b">👑 ${w.boss[1]}</text>`}
@@ -241,7 +244,7 @@ function Battle({ enemy: start, stats, hp: hp0, items, pool, onEnd, onUseItem, c
     <div class="battle-left">
     <div class="battle-top">
       <div class=${'fighter enemy ' + (fx === 'hit-enemy' ? 'shake' : '')}>
-        <div class="f-emoji">${enemy.emoji}</div>
+        <div class="f-emoji"><${Sprite} id=${enemy.art} emoji=${enemy.emoji} /></div>
         <b>${{ mob: '', elite: '💀 ', boss: '👑 ' }[enemy.kind]}${enemy.name}</b> <small class="muted">공격 ${enemy.atk} · 방어 ${enemy.def}</small>
         ${bar(enemy.hp, enemy.maxHp, 'enemy')}
       </div>

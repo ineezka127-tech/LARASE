@@ -5,3 +5,4 @@
 - test01(예쁘구나)은 선생님 테스트 계정 → 정답률·통계 분석에서 제외.
 - Supabase MCP 연결됨 (project_id: ekuspzoycrtabcxvhpxm). 사용자가 SQL 업데이트를 **직접 적용해도 된다고 허락함** → apply_migration으로 적용하고, 그래도 답변 끝에 SQL 전체를 붙일 것.
 - 페이지: index.html = 학생, teacher.html = 선생님 (window.APP_MODE, 로그인 저장 키가 다름).
+- 그림: 챗지피티가 그린 원본을 선생님이 `art/raw/<종류>/<그림 id>.png`로 올림 → `python3 tools/art_convert.py` 실행(도트로 변환, `art/manifest.json` 갱신) → 커밋. 안내·그림 id 목록은 `art/README.md`. 그림이 없으면 이모지/기존 그림으로 자동 대체.

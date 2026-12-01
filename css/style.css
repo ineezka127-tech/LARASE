@@ -1197,3 +1197,7 @@ h2.mt { margin-top: 18px; }
 .board-card.mine { border: 2px solid #fcc419; }
 .bc-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .bc-text { font-size: 1.25em; font-weight: 700; line-height: 1.6; word-break: keep-all; }
+
+/* 🎨 그림 파일 (art/) */
+img.sprite { image-rendering: pixelated; display: inline-block; vertical-align: middle; }
+.f-emoji img.sprite { width: 1.6em; height: 1.6em; object-fit: contain; }

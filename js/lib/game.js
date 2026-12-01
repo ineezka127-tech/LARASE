@@ -22,13 +22,14 @@ export function zoneStats(z) {
   return { lv: '15+', mob: s(Z[6].mob), elite: s(Z[6].elite), boss: s(Z[6].boss) };
 }
 
+// 몬스터: [이모지, 이름, 그림 id]  — 그림 id로 art/monsters/<id>.png 가 있으면 그 그림을 써요 (art/README.md)
 export const WORLDS = [
   { name: '새싹 숲', emoji: '🌲', bg: ['#d8f5c8', '#a9e08c'], path: '#c99c62',
-    mobs: [['🐛', '애벌레'], ['🐌', '달팽이'], ['🍄', '버섯돌이']], elite: ['🐗', '성난 멧돼지'], boss: ['🐻', '숲의 왕 곰'] },
+    mobs: [['🐛', '애벌레', 'm_caterpillar'], ['🐌', '달팽이', 'm_snail'], ['🍄', '버섯돌이', 'm_mushroom']], elite: ['🐗', '성난 멧돼지', 'e_boar'], boss: ['🐻', '숲의 왕 곰', 'b_bear'] },
   { name: '어둠 동굴', emoji: '🦇', bg: ['#c9c3e6', '#8e86b8'], path: '#6d6491',
-    mobs: [['🦇', '박쥐'], ['🕷️', '거미'], ['🐍', '뱀']], elite: ['🦂', '독전갈'], boss: ['🐲', '동굴 드래곤'] },
+    mobs: [['🦇', '박쥐', 'm_bat'], ['🕷️', '거미', 'm_spider'], ['🐍', '뱀', 'm_snake']], elite: ['🦂', '독전갈', 'e_scorpion'], boss: ['🐲', '동굴 드래곤', 'b_cave_dragon'] },
   { name: '유령의 성', emoji: '🏰', bg: ['#e6d3f0', '#a77fc0'], path: '#7b5b8c',
-    mobs: [['👻', '유령'], ['💀', '해골 병사'], ['🧟', '좀비']], elite: ['🧛', '흡혈귀'], boss: ['👹', '마왕'] },
+    mobs: [['👻', '유령', 'm_ghost'], ['💀', '해골 병사', 'm_skeleton'], ['🧟', '좀비', 'm_zombie']], elite: ['🧛', '흡혈귀', 'e_vampire'], boss: ['👹', '마왕', 'b_demon_king'] },
 ];
 export const worldInfo = (w) => WORLDS[(w - 1) % WORLDS.length];
 // 월드의 앞쪽/뒤쪽 존
@@ -102,7 +103,7 @@ export function makeEnemy(world, tileId) {
   const [hp, atk, def] = zs[t.type];
   const mobIdx = MAP.filter((x) => x.type === 'mob').findIndex((x) => x.id === tileId);
   const look = t.type === 'mob' ? w.mobs[mobIdx % w.mobs.length] : t.type === 'elite' ? w.elite : w.boss;
-  return { emoji: look[0], name: look[1], kind: t.type, hp, maxHp: hp, atk, def, z, lv: zs.lv };
+  return { emoji: look[0], name: look[1], art: look[2], kind: t.type, hp, maxHp: hp, atk, def, z, lv: zs.lv };
 }
 
 // ---------- 전투 계산 ----------
