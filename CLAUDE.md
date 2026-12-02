@@ -7,3 +7,4 @@
 - 페이지: index.html = 학생, teacher.html = 선생님 (window.APP_MODE, 로그인 저장 키가 다름).
 - 그림: 챗지피티가 그린 원본을 선생님이 `art/raw/<종류>/<그림 id>.png`로 올림 → `python3 tools/art_convert.py` 실행(도트로 변환, `art/manifest.json` 갱신) → 커밋. 안내·그림 id 목록은 `art/README.md`. 그림이 없으면 이모지/기존 그림으로 자동 대체.
 - 그림 시각 기준 = 몬스터 v1 (`art/reference/monsters_v1.png`, 특징은 `art/README.md` '시각 기준'). 새 몬스터·펫·진화형은 이 기준에 맞출 것. 진화형 id는 `<id>_2`, `<id>_3`.
+- **그림(챗지피티 협업) 작업은 하위 세션 '🎨 그림 작업 (챗지피티 협업)'에서 진행** (사용자 결정). 메인 세션에서 그림 zip을 받으면 그 세션으로 안내. 앱 기능·DB는 메인 세션 담당.
