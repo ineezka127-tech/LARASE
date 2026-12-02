@@ -1,1 +1,17 @@
-{}
+{
+ "b_bear": "monsters/b_bear.png",
+ "b_cave_dragon": "monsters/b_cave_dragon.png",
+ "b_demon_king": "monsters/b_demon_king.png",
+ "e_boar": "monsters/e_boar.png",
+ "e_scorpion": "monsters/e_scorpion.png",
+ "e_vampire": "monsters/e_vampire.png",
+ "m_bat": "monsters/m_bat.png",
+ "m_caterpillar": "monsters/m_caterpillar.png",
+ "m_ghost": "monsters/m_ghost.png",
+ "m_mushroom": "monsters/m_mushroom.png",
+ "m_skeleton": "monsters/m_skeleton.png",
+ "m_snail": "monsters/m_snail.png",
+ "m_snake": "monsters/m_snake.png",
+ "m_spider": "monsters/m_spider.png",
+ "m_zombie": "monsters/m_zombie.png"
+}
